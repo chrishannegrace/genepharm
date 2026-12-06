@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Patient Simulator — GenePharm</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- Centralized Bilingual i18n System -->
+  <script src="js/translations/en.js"></script>
+  <script src="js/translations/id.js"></script>
+  <script src="js/translations/database_en.js"></script>
+  <script src="js/translations/simulator_en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/geno.js" defer></script>
+</head>
+<body data-i18n-page-title="page.title.simulator" class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
+
+  <!-- GLOBAL NAVIGATION BAR -->
+  <div id="site-navbar"></div>
+
+  <!-- PAGE HERO HEADER -->
+  <section class="page-ambient-header border-b border-[#E1ECEB]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-9">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="max-w-3xl space-y-2">
+          <span data-i18n="sim.badge" class="inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF] uppercase">Interactive Educational Simulation</span>
+          <h1 data-i18n="sim.title" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">Virtual Patient Simulator</h1>
+          <p data-i18n="sim.subtitle" class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
+            Explore why patients with the same clinical condition and medication can exhibit markedly different therapeutic responses or toxicity risks due to genetic variations.
+          </p>
+        </div>
+        <div id="sim-mechanism-badge" class="px-4 py-2 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-xs font-mono font-semibold text-[#20364D] shrink-0">-</div>
+      </div>
+
+      <div data-i18n-html="sim.disclaimer" class="mt-5 p-4 rounded-xl bg-[#FFFBEB] border border-[#F3D58D] text-xs sm:text-[13px] text-[#9A5B06] leading-relaxed">
+        <strong>Educational Simulation Disclaimer:</strong> This simulator is designed for learning pharmacogenomic mechanisms and is <strong>not</strong> a clinical prescribing tool or individual patient probability calculator. Patient comparisons are presented qualitatively based on scientific literature.
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SIMULATOR WORKBENCH -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+
+    <!-- Controls Card -->
+    <section class="sci-card p-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-[13px]">
+        <div>
+          <label for="sim-disease-select" data-i18n="sim.step1" class="block font-semibold text-[#20364D] mb-1.5">1. Select Clinical Condition</label>
+          <select id="sim-disease-select" onchange="handleSimDiseaseChange(this.value)" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#20364D] focus:outline-none focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"></select>
+        </div>
+        <div>
+          <label data-i18n="sim.step2" class="block font-semibold text-[#20364D] mb-1.5">2. Associated Drug</label>
+          <div id="sim-drug-display" class="w-full p-2.5 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-[#20364D] font-semibold">-</div>
+        </div>
+        <div id="sim-gene-selector-wrap">
+          <label for="sim-gene-select" data-i18n="sim.step3" class="block font-semibold text-[#20364D] mb-1.5">3. Pharmacogenomic Gene / Biomarker</label>
+          <select id="sim-gene-select" onchange="handleSimGeneChange(this.value)" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#318F89] font-mono font-semibold focus:outline-none focus:border-[#318F89] focus:ring-2 focus:ring-[#318F89]/15 transition"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unsupported Message Box -->
+    <div id="sim-unsupported-box" class="hidden sci-card p-6 border-l-4 border-l-[#D97706] text-center space-y-2.5">
+      <div data-i18n="sim.unsupportedTitle" class="text-sm font-heading font-bold text-[#9A5B06]">Simulation Data Not Yet Available</div>
+      <p id="sim-unsupported-text" class="text-[13px] text-[#5E7387] max-w-2xl mx-auto leading-relaxed"></p>
+      <div class="pt-2">
+        <a href="database.html" data-i18n="sim.backToDb" class="btn-primary px-5 py-2 text-xs">Back to Explore Database</a>
+      </div>
+    </div>
+
+    <!-- Active Simulator Workspace -->
+    <div id="sim-active-workspace" class="space-y-6">
+
+      <!-- 4. Genotype Cards -->
+      <section class="sci-card overflow-hidden">
+        <div class="sci-section-header flex-wrap">
+          <div>
+            <h2 data-i18n="sim.step4" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">4. Select Genotype / Genetic Variant</h2>
+            <p id="sim-gene-role-note" class="text-xs text-[#5E7387] font-mono mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#5E7387]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#318F89]"></span><span data-i18n="sim.legend.normal">Normal</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span><span data-i18n="sim.legend.caution">Caution</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C83349]"></span><span data-i18n="sim.legend.alert">High Risk</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#20364D]"></span><span data-i18n="sim.legend.enhanced">Increased / Target</span></span>
+          </div>
+        </div>
+        <div class="p-6 space-y-3.5 bg-white">
+          <div id="sim-gene-specific-note" class="hidden p-3.5 rounded-xl bg-[#EAF4FA] border border-[#CFE4F2] text-[13px] text-[#20364D]"></div>
+          <div id="sim-genotype-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive 2D Biological Pathway Diagram -->
+      <section class="sci-card overflow-hidden">
+        <div class="sci-section-header">
+          <h2 data-i18n="sim.step5" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">5. 2D Biological Pathway Diagram (Mechanistic Flow)</h2>
+          <span data-i18n="sim.step5Badge" class="font-mono text-[10.5px] text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">Pathway Visualizer</span>
+        </div>
+        <div class="p-6 bg-white">
+          <div id="sim-2d-flowchart" class="flex flex-col md:flex-row items-stretch justify-between gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 6. Simulation Results & Pharmacist Interpretation -->
+      <section class="sci-prose-section">
+        <div class="sci-section-header">
+          <h2 data-i18n="sim.step6" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">6. Simulation Output &amp; Pharmacist Interpretation</h2>
+          <span data-i18n="sim.step6Badge" class="font-mono text-[11px] text-[#5E7387]">Qualitative Mechanistic Output</span>
+        </div>
+        <div class="p-6 space-y-5 bg-white">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-[13px]">
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]"><div data-i18n="sim.out.condition" class="text-[10px] font-mono text-[#5E7387] uppercase">Clinical Condition</div><div id="sim-out-condition" class="font-bold text-[#20364D] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]"><div data-i18n="sim.out.drug" class="text-[10px] font-mono text-[#5E7387] uppercase">Medication</div><div id="sim-out-drug" class="font-bold text-[#318F89] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]"><div data-i18n="sim.out.gene" class="text-[10px] font-mono text-[#5E7387] uppercase">Gene / Biomarker</div><div id="sim-out-gene" class="font-mono font-bold text-[#20364D] mt-1"></div></div>
+            <div class="p-3.5 rounded-xl bg-[#E8F6F5] border border-[#B9E2DF]"><div data-i18n="sim.out.genotype" class="text-[10px] font-mono text-[#1D5E5A] uppercase">Selected Genotype</div><div id="sim-out-genotype" class="font-mono font-bold text-[#20364D] mt-1"></div></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-[13px]">
+            <div class="sci-editorial-block-teal py-1"><div data-i18n="sim.out.phenotype" class="text-[10.5px] font-mono font-bold text-[#20364D] uppercase mb-1">Phenotype / Biomarker Status</div><p id="sim-out-phenotype" class="text-[#318F89] font-bold"></p></div>
+            <div class="sci-editorial-block py-1"><div data-i18n="sim.out.protein" class="text-[10.5px] font-mono font-bold text-[#20364D] uppercase mb-1">Enzyme / Protein Function</div><p id="sim-out-protein" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block py-1"><div data-i18n="sim.out.metabolism" class="text-[10.5px] font-mono font-bold text-[#20364D] uppercase mb-1">Metabolism / Transport / Immune Effect</div><p id="sim-out-metabolism" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block-teal py-1"><div data-i18n="sim.out.exposure" class="text-[10.5px] font-mono font-bold text-[#318F89] uppercase mb-1">Drug Exposure / Activation Effect</div><p id="sim-out-exposure" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="sci-editorial-block-teal py-1"><div data-i18n="sim.out.response" class="text-[10.5px] font-mono font-bold text-[#318F89] uppercase mb-1">Potential Therapeutic Response</div><p id="sim-out-response" class="text-[#33485E] leading-relaxed"></p></div>
+            <div class="p-3.5 rounded-xl bg-[#FFF8F9] border border-[#F3C0CA]"><div data-i18n="sim.out.adr" class="text-[10.5px] font-mono font-bold text-[#B4233C] uppercase mb-1">Potential ADR / Toxicity Risk</div><p id="sim-out-adr" class="text-[#33485E] leading-relaxed"></p></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13.5px]">
+            <div class="gp-card-lift p-5 rounded-xl bg-[#FFFDF7] border border-[#F3D58D] border-l-4 border-l-[#D97706]">
+              <div data-i18n="sim.out.monitoring" class="text-[11px] font-mono font-bold text-[#9A5B06] uppercase mb-1.5">Clinical Monitoring Considerations</div>
+              <p id="sim-out-monitoring" data-readmore data-readmore-limit="280" data-readmore-height="112" data-readmore-bg="#FFFDF7" class="text-[#33485E] leading-[1.7]"></p>
+            </div>
+            <div class="gp-card-lift p-5 rounded-xl bg-[#F4FBF9] border border-[#B9E2DF] border-l-4 border-l-[#318F89]">
+              <div data-i18n="sim.out.interpretation" class="text-[11px] font-mono font-bold text-[#1D5E5A] uppercase mb-1.5">Pharmacist Educational Interpretation</div>
+              <p id="sim-out-interpretation" data-readmore data-readmore-limit="280" data-readmore-height="112" data-readmore-bg="#F4FBF9" class="text-[#33485E] leading-[1.7]"></p>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-[#EDF2F7]">
+            <div data-i18n="sim.out.refs" class="text-[11px] font-mono font-semibold text-[#5E7387] uppercase">Supporting Scientific References</div>
+            <div id="sim-out-references" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Side-by-Side Two-Patient Comparison -->
+      <section class="sci-card overflow-hidden">
+        <div class="sci-section-header">
+          <div>
+            <h2 data-i18n="sim.step7" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">7. Side-by-Side Comparison of Two Hypothetical Patient Profiles</h2>
+            <p data-i18n="sim.step7Sub" class="text-xs text-[#5E7387] mt-0.5">Qualitatively compare two genetic profiles for the same clinical condition and medication.</p>
+          </div>
+        </div>
+        <div class="p-6 space-y-5 bg-white">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px]">
+            <div>
+              <label for="sim-compare-a" data-i18n="sim.patientA" class="block font-semibold text-[#318F89] mb-1.5">Hypothetical Patient Profile A</label>
+              <select id="sim-compare-a" onchange="handleSimCompareChange()" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#20364D] focus:outline-none focus:border-[#318F89]"></select>
+            </div>
+            <div>
+              <label for="sim-compare-b" data-i18n="sim.patientB" class="block font-semibold text-[#B4233C] mb-1.5">Hypothetical Patient Profile B</label>
+              <select id="sim-compare-b" onchange="handleSimCompareChange()" class="w-full p-2.5 rounded-xl bg-[#F8FAFC] focus:bg-white border border-[#E1ECEB] text-[#20364D] focus:outline-none focus:border-[#318F89]"></select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto custom-scroll rounded-xl border border-[#E1ECEB]">
+            <table class="w-full text-left text-[13px] border-collapse">
+              <thead class="bg-[#F8FAFC] text-[#5E7387] font-mono uppercase text-[10.5px] border-b border-[#E1ECEB]">
+                <tr>
+                  <th data-i18n="sim.th.param" class="py-3 px-4 font-semibold">Comparison Parameter</th>
+                  <th data-i18n="sim.th.a" class="py-3 px-4 font-semibold text-[#318F89]">Hypothetical Patient A</th>
+                  <th data-i18n="sim.th.b" class="py-3 px-4 font-semibold text-[#B4233C]">Hypothetical Patient B</th>
+                </tr>
+              </thead>
+              <tbody id="sim-comparison-tbody" class="divide-y divide-[#EDF2F7] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-24 sm:right-32 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- GLOBAL FOOTER -->
+  <div id="site-footer"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initGlobalChrome('simulator');
+    });
+  </script>
+  <script src="./js/database.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/simulator.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

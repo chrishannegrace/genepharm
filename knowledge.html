@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources &amp; Knowledge Center — GenePharm</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- Centralized Bilingual i18n System -->
+  <script src="js/translations/en.js"></script>
+  <script src="js/translations/id.js"></script>
+  <script src="js/translations/database_en.js"></script>
+  <script src="js/translations/learning_en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/geno.js" defer></script>
+</head>
+<body data-i18n-page-title="page.title.knowledge" class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#20364D] antialiased custom-scroll">
+
+  <!-- GLOBAL NAVIGATION BAR -->
+  <div id="site-navbar"></div>
+
+  <!-- PAGE HERO HEADER -->
+  <section class="page-ambient-header border-b border-[#E1ECEB]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+      <div class="max-w-3xl space-y-2.5">
+        <div data-i18n="know.badge" class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#E8F6F5] border border-[#B9E2DF] text-[11px] font-mono font-semibold text-[#1D5E5A] uppercase">
+          Pharmacogenomics Knowledge Center
+        </div>
+        <h1 data-i18n="know.title" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#20364D] tracking-tight">
+          Scientific Foundations of Pharmacogenomics
+        </h1>
+        <p data-i18n="know.subtitle" class="text-sm sm:text-[15px] text-[#5E7387] leading-relaxed">
+          A structured editorial guide to human genetic variation, gene–drug interaction mechanisms, drug metabolism phenotypes, and international CPIC and PharmGKB clinical evidence standards.
+        </p>
+      </div>
+
+      <!-- Quick Section Jump Links -->
+      <div class="mt-6 pt-5 border-t border-[#EDF2F7] flex flex-wrap gap-2">
+        <a href="#intro" data-i18n="know.jump1" class="jump-pill">1. Introduction</a>
+        <a href="#variations" data-i18n="know.jump2" class="jump-pill">2. Genetic Variations</a>
+        <a href="#interactions" data-i18n="know.jump3" class="jump-pill">3. Gene–Drug Interactions</a>
+        <a href="#metabolism" data-i18n="know.jump4" class="jump-pill">4. Drug Metabolism</a>
+        <a href="#cpic" data-i18n="know.jump5" class="jump-pill">5. CPIC Evidence Levels</a>
+        <a href="#clinical" data-i18n="know.jump6" class="jump-pill">6. Clinical Applications</a>
+        <a href="#interactive-learning" data-i18n="know.jump7" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8F6F5] hover:bg-[#D5EFEA] text-[#1D5E5A] border border-[#B9E2DF] transition">7. Interactive Quiz (24 Qs)</a>
+        <a href="#clinical-cases" data-i18n="know.jump8" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EAF4FA] hover:bg-[#DCEEF8] text-[#20364D] border border-[#CFE4F2] transition">8. Clinical Case Studies (10)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL KNOWLEDGE MODULES -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+
+    <!-- SECTION 1: Introduction to Pharmacogenomics -->
+    <section id="intro" data-accordion-section class="sci-prose-section scroll-mt-20">
+      <div class="sci-section-header">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">01</span>
+          <h2 data-i18n="know.s1.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Introduction to Pharmacogenomics</h2>
+        </div>
+        <span data-i18n="know.s1.tag" class="font-mono text-[11px] text-[#5E7387]">Core Concept</span>
+      </div>
+
+      <div class="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center bg-white">
+        <div class="lg:col-span-7 space-y-4">
+          <p data-i18n-html="know.s1.lead" class="text-[15px] text-[#33485E] leading-[1.75]"></p>
+          <ul class="sci-bullet-list">
+            <li class="sci-bullet-item">
+              <span class="sci-bullet-dot bg-[#318F89]"></span>
+              <span data-i18n-html="know.s1.b1"></span>
+            </li>
+            <li class="sci-bullet-item">
+              <span class="sci-bullet-dot bg-[#20364D]"></span>
+              <span data-i18n-html="know.s1.b2"></span>
+            </li>
+            <li class="sci-bullet-item">
+              <span class="sci-bullet-dot bg-[#318F89]"></span>
+              <span data-i18n-html="know.s1.b3"></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Clean Conceptual Flow Diagram SVG -->
+        <div class="lg:col-span-5 bg-[#F8FAFC] border border-[#E1ECEB] rounded-xl p-5">
+          <div data-i18n="know.s1.diagramLabel" class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#5E7387] mb-3">Translational Pathway</div>
+          <svg class="w-full h-auto" viewBox="0 0 380 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Translational pathway from genotype to clinical decision">
+            <rect x="6" y="42" width="76" height="62" rx="8" fill="#FFFFFF" stroke="#20364D" stroke-width="1.5"/>
+            <text x="44" y="68" text-anchor="middle" fill="#20364D" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">GENOTYPE</text>
+            <text x="44" y="84" text-anchor="middle" fill="#5E7387" font-family="Inter, sans-serif" font-size="8.5">Allele / rsID</text>
+
+            <path d="M84 73 L102 73" stroke="#318F89" stroke-width="1.8"/>
+            <polygon points="100,69 107,73 100,77" fill="#318F89"/>
+
+            <rect x="108" y="42" width="78" height="62" rx="8" fill="#FFFFFF" stroke="#CFE4F2" stroke-width="1.5"/>
+            <text x="147" y="68" text-anchor="middle" fill="#20364D" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">PHENOTYPE</text>
+            <text x="147" y="84" text-anchor="middle" fill="#5E7387" font-family="Inter, sans-serif" font-size="8.5">NM / IM / PM</text>
+
+            <path d="M188 73 L206 73" stroke="#318F89" stroke-width="1.8"/>
+            <polygon points="204,69 211,73 204,77" fill="#318F89"/>
+
+            <rect x="212" y="42" width="74" height="62" rx="8" fill="#FFFFFF" stroke="#CFE4F2" stroke-width="1.5"/>
+            <text x="249" y="68" text-anchor="middle" fill="#20364D" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">EXPOSURE</text>
+            <text x="249" y="84" text-anchor="middle" fill="#5E7387" font-family="Inter, sans-serif" font-size="8.5">PK / PD Shift</text>
+
+            <path d="M288 73 L302 73" stroke="#318F89" stroke-width="1.8"/>
+            <polygon points="300,69 307,73 300,77" fill="#318F89"/>
+
+            <rect x="308" y="42" width="66" height="62" rx="8" fill="#E8F6F5" stroke="#318F89" stroke-width="1.5"/>
+            <text x="341" y="68" text-anchor="middle" fill="#1D5E5A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">THERAPY</text>
+            <text x="341" y="84" text-anchor="middle" fill="#318F89" font-family="Inter, sans-serif" font-size="8.5">CPIC Dose</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Fundamentals of Genetic Variations -->
+    <section id="variations" data-accordion-section class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">02</span>
+          <h2 data-i18n="know.s2.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Fundamentals of Genetic Variations</h2>
+        </div>
+        <span data-i18n="know.s2.tag" class="font-mono text-[11px] text-[#5E7387]">HGVS &amp; dbSNP Standards</span>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4 bg-white">
+        <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+          <div data-i18n="know.s2.c1.title" class="font-mono text-xs font-bold text-[#20364D] mb-2">SNPs (Single Nucleotide Polymorphisms)</div>
+          <p data-i18n-html="know.s2.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+          <div data-i18n="know.s2.c2.title" class="font-mono text-xs font-bold text-[#20364D] mb-2">Indels &amp; Structural Variants</div>
+          <p data-i18n-html="know.s2.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#E8F6F5]/55 border border-[#B9E2DF]">
+          <div data-i18n="know.s2.c3.title" class="font-mono text-xs font-bold text-[#1D5E5A] mb-2">Standardized Allele Nomenclature</div>
+          <p data-i18n-html="know.s2.c3.body" class="text-[13px] text-[#33485E] leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Gene-Drug Interactions -->
+    <section id="interactions" data-accordion-section class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">03</span>
+          <h2 data-i18n="know.s3.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Gene–Drug Interactions</h2>
+        </div>
+        <span data-i18n="know.s3.tag" class="font-mono text-[11px] text-[#5E7387]">PK · PD · Immunogenetics</span>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-5 bg-white">
+        <div class="p-5 rounded-xl bg-white border border-[#E1ECEB] border-t-4 border-t-[#20364D]">
+          <div data-i18n="know.s3.c1.eyebrow" class="font-mono text-[10.5px] font-bold uppercase text-[#20364D] mb-1">Pharmacokinetic (PK)</div>
+          <h3 data-i18n="know.s3.c1.title" class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Drug Metabolism &amp; Transport</h3>
+          <p data-i18n="know.s3.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5"></p>
+          <div class="font-mono text-[11px] text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-1 rounded-lg inline-block">CYP2C19 · CYP2C9 · DPYD · SLCO1B1</div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-white border border-[#E1ECEB] border-t-4 border-t-[#318F89]">
+          <div data-i18n="know.s3.c2.eyebrow" class="font-mono text-[10.5px] font-bold uppercase text-[#318F89] mb-1">Pharmacodynamic (PD)</div>
+          <h3 data-i18n="know.s3.c2.title" class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Receptor Targets &amp; Pathways</h3>
+          <p data-i18n="know.s3.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5"></p>
+          <div class="font-mono text-[11px] text-[#20364D] bg-[#EAF4FA] px-2.5 py-1 rounded-lg inline-block">VKORC1 · CFTR · BRCA1 / BRCA2</div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-white border border-[#E1ECEB] border-t-4 border-t-[#C83349]">
+          <div data-i18n="know.s3.c3.eyebrow" class="font-mono text-[10.5px] font-bold uppercase text-[#B4233C] mb-1">Immune-Mediated (HLA)</div>
+          <h3 data-i18n="know.s3.c3.title" class="font-heading text-[15px] font-bold text-[#20364D] mb-2">Immunologic Hypersensitivity</h3>
+          <p data-i18n="know.s3.c3.body" class="text-[13px] text-[#5E7387] leading-relaxed mb-3.5"></p>
+          <div class="font-mono text-[11px] text-[#B4233C] bg-[#FDF0F2] px-2.5 py-1 rounded-lg inline-block">HLA-B*57:01 · HLA-B*58:01</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Drug Metabolism and Genetic Polymorphisms -->
+    <section id="metabolism" data-accordion-section class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">04</span>
+          <h2 data-i18n="know.s4.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Drug Metabolism &amp; Genetic Polymorphisms</h2>
+        </div>
+        <span data-i18n="know.s4.tag" class="font-mono text-[11px] text-[#5E7387]">5 Metabolizer Phenotypes</span>
+      </div>
+
+      <div class="p-6 space-y-4 bg-white">
+        <p data-i18n-html="know.s4.lead" class="text-[13.5px] text-[#5E7387] leading-relaxed max-w-4xl"></p>
+
+        <div class="overflow-x-auto custom-scroll border border-[#E1ECEB] rounded-xl">
+          <table class="w-full text-left text-[13px] border-collapse">
+            <thead class="bg-[#F8FAFC] text-[#5E7387] font-mono uppercase text-[10.5px] tracking-wider border-b border-[#E1ECEB]">
+              <tr>
+                <th data-i18n="know.s4.th1" class="py-3 px-4 font-semibold">Phenotype</th>
+                <th data-i18n="know.s4.th2" class="py-3 px-4 font-semibold">Code</th>
+                <th data-i18n="know.s4.th3" class="py-3 px-4 font-semibold">Enzyme Activity</th>
+                <th data-i18n="know.s4.th4" class="py-3 px-4 font-semibold">Active Drug Impact</th>
+                <th data-i18n="know.s4.th5" class="py-3 px-4 font-semibold">Prodrug Impact</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EDF2F7] bg-white">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#20364D]">Ultrarapid Metabolizer</td>
+                <td class="py-3 px-4 font-mono text-[#20364D]">UM</td>
+                <td data-i18n="know.s4.r1.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r1.active" class="py-3 px-4 text-[#33485E]"></td>
+                <td data-i18n="know.s4.r1.pro" class="py-3 px-4 text-[#B4233C]"></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#20364D]">Rapid Metabolizer</td>
+                <td class="py-3 px-4 font-mono text-[#20364D]">RM</td>
+                <td data-i18n="know.s4.r2.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r2.active" class="py-3 px-4 text-[#33485E]"></td>
+                <td data-i18n="know.s4.r2.pro" class="py-3 px-4 text-[#33485E]"></td>
+              </tr>
+              <tr class="bg-[#F4FBF9]">
+                <td class="py-3 px-4 font-semibold text-[#1D5E5A]">Normal Metabolizer</td>
+                <td class="py-3 px-4 font-mono font-semibold text-[#318F89]">NM</td>
+                <td data-i18n="know.s4.r3.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r3.active" class="py-3 px-4 text-[#1D5E5A]"></td>
+                <td data-i18n="know.s4.r3.pro" class="py-3 px-4 text-[#1D5E5A]"></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#9A5B06]">Intermediate Metabolizer</td>
+                <td class="py-3 px-4 font-mono text-[#9A5B06]">IM</td>
+                <td data-i18n="know.s4.r4.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r4.active" class="py-3 px-4 text-[#33485E]"></td>
+                <td data-i18n="know.s4.r4.pro" class="py-3 px-4 text-[#33485E]"></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#B4233C]">Poor Metabolizer</td>
+                <td class="py-3 px-4 font-mono font-semibold text-[#B4233C]">PM</td>
+                <td data-i18n="know.s4.r5.act" class="py-3 px-4 text-[#5E7387]"></td>
+                <td data-i18n="know.s4.r5.active" class="py-3 px-4 text-[#B4233C]"></td>
+                <td data-i18n="know.s4.r5.pro" class="py-3 px-4 text-[#B4233C]"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CPIC Guidelines and Evidence Levels -->
+    <section id="cpic" data-accordion-section class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">05</span>
+          <h2 data-i18n="know.s5.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">CPIC Guidelines &amp; Evidence Levels</h2>
+        </div>
+        <span data-i18n="know.s5.tag" class="font-mono text-[11px] text-[#5E7387]">Clinical Implementation Standard</span>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white">
+        <div class="p-4 rounded-xl bg-[#F4FBF9] border border-[#B9E2DF]">
+          <span class="font-mono text-xs font-bold text-[#1D5E5A] bg-[#E8F6F5] px-2.5 py-0.5 rounded-full border border-[#B9E2DF]">CPIC Level A</span>
+          <h3 data-i18n="know.s5.a.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Prescribing Action Recommended</h3>
+          <p data-i18n="know.s5.a.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#F4F9FD] border border-[#CFE4F2]">
+          <span class="font-mono text-xs font-bold text-[#20364D] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#CFE4F2]">CPIC Level B</span>
+          <h3 data-i18n="know.s5.b.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Action Considered</h3>
+          <p data-i18n="know.s5.b.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+          <span class="font-mono text-xs font-bold text-[#5E7387] bg-[#EAF4FA] px-2.5 py-0.5 rounded-full border border-[#E1ECEB]">CPIC Level C</span>
+          <h3 data-i18n="know.s5.c.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Emerging Evidence</h3>
+          <p data-i18n="know.s5.c.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+          <span class="font-mono text-xs font-bold text-[#7C90A3] bg-white px-2.5 py-0.5 rounded-full border border-[#E1ECEB]">CPIC Level D</span>
+          <h3 data-i18n="know.s5.d.title" class="font-heading text-[13px] font-bold text-[#20364D] mt-3 mb-1">Limited / Exploratory</h3>
+          <p data-i18n="know.s5.d.body" class="text-xs text-[#5E7387] leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Clinical Applications of Pharmacogenomics -->
+    <section id="clinical" class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">06</span>
+          <h2 data-i18n="know.s6.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Clinical Applications of Pharmacogenomics</h2>
+        </div>
+        <span data-i18n="know.s6.tag" class="font-mono text-[11px] text-[#5E7387]">Real-World Domains</span>
+      </div>
+
+      <div class="p-6 space-y-5 bg-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+            <div data-i18n="cat.Kardiologi" class="font-mono text-[10.5px] font-bold uppercase text-[#318F89] mb-1">Cardiology</div>
+            <h3 data-i18n="know.s6.c1.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Antiplatelets &amp; Anticoagulants</h3>
+            <p data-i18n-html="know.s6.c1.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+            <div data-i18n="cat.Onkologi" class="font-mono text-[10.5px] font-bold uppercase text-[#B4233C] mb-1">Oncology</div>
+            <h3 data-i18n="know.s6.c2.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Targeted &amp; Cytotoxic Therapy</h3>
+            <p data-i18n-html="know.s6.c2.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+            <div data-i18n="cat.Infeksi/Sistemik" class="font-mono text-[10.5px] font-bold uppercase text-[#20364D] mb-1">Infectious &amp; Systemic</div>
+            <h3 data-i18n="know.s6.c3.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Immune Reaction Prevention</h3>
+            <p data-i18n-html="know.s6.c3.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
+          </div>
+          <div class="p-5 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB]">
+            <div data-i18n="cat.Metabolik & Imunologi" class="font-mono text-[10.5px] font-bold uppercase text-[#9A5B06] mb-1">Metabolic &amp; Immunology</div>
+            <h3 data-i18n="know.s6.c4.title" class="font-heading text-sm font-bold text-[#20364D] mb-1.5">Statins &amp; Channel Modulators</h3>
+            <p data-i18n-html="know.s6.c4.body" class="text-[13px] text-[#5E7387] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#E8F6F5] border border-[#B9E2DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <div data-i18n="know.s6.ctaTitle" class="font-heading text-[15px] font-bold text-[#20364D]">Ready to explore full clinical monographs?</div>
+            <p data-i18n="know.s6.ctaDesc" class="text-[13px] text-[#33485E]"></p>
+          </div>
+          <a href="database.html" class="btn-primary px-5 py-2.5 text-xs shrink-0">
+            <span data-i18n="know.s6.ctaBtn">Explore Database</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE CLINICAL PHARMACOGENOMICS QUIZ (24 QUESTIONS) -->
+    <section id="interactive-learning" class="sci-card overflow-hidden scroll-mt-20">
+      <div class="sci-section-header flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8F6F5] text-[#1D5E5A] border border-[#B9E2DF]">07</span>
+          <div>
+            <h2 data-i18n="quiz.title" class="font-heading font-bold text-sm uppercase tracking-wider text-[#20364D]">Interactive Clinical Pharmacogenomics Quiz (24 Questions)</h2>
+            <p data-i18n="quiz.sub" class="text-xs text-[#5E7387]">Select a difficulty level and submit answers for evidence-based explanations &amp; key misconceptions.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setQuizDifficulty('ALL')" data-diff="ALL" data-i18n="quiz.all" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#318F89] text-white border border-[#318F89] transition">All (24)</button>
+          <button type="button" onclick="setQuizDifficulty('Basic')" data-diff="Basic" data-i18n="quiz.basic" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Basic (8)</button>
+          <button type="button" onclick="setQuizDifficulty('Intermediate')" data-diff="Intermediate" data-i18n="quiz.intermediate" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Intermediate (8)</button>
+          <button type="button" onclick="setQuizDifficulty('Advanced')" data-diff="Advanced" data-i18n="quiz.advanced" class="quiz-diff-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#5E7387] border border-[#E1ECEB] hover:border-[#318F89] transition">Advanced (8)</button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5 bg-white">
+        <div id="quiz-progress-summary" class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E1ECEB] flex items-center justify-between text-xs"></div>
+        <div id="quiz-interactive-box"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: 10 FICTIONAL CLINICAL CASE STUDIES -->
+    <section id="clinical-cases" class="space-y-5 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-1.5">
+            <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EAF4FA] text-[#20364D] border border-[#CFE4F2]">08</span>
+            <span data-i18n="cases.eyebrow" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#318F89]">Case-Based Learning</span>
+          </div>
+          <h2 data-i18n="cases.title" class="font-heading text-xl sm:text-2xl font-extrabold text-[#20364D]">Fictional Clinical Case Studies (10 Cross-Specialty Cases)</h2>
+        </div>
+        <span data-i18n="cases.hint" class="text-xs font-mono text-[#5E7387]">Click "View Discussion" after analyzing the clinical reasoning questions</span>
+      </div>
+
+      <div id="clinical-cases-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-24 sm:right-32 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- GLOBAL FOOTER -->
+  <div id="site-footer"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initGlobalChrome('knowledge');
+    });
+  </script>
+  <script src="./js/database.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/simulator.js"></script>
+  <script src="./js/learning.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

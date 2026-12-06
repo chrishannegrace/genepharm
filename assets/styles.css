@@ -1,0 +1,1596 @@
+/* ==========================================================================
+   GenePharm — Premium Pharmaceutical Biotechnology Design System
+   Palette: Off-White (#F8FAFC), Muted Teal (#318F89), Soft Aqua (#B9E2DF),
+   Deep Navy (#20364D), Pale Blue (#E8F4FA), Soft Mint (#E5F5F0)
+   ========================================================================== */
+
+:root {
+  --bg-main: #F8FAFC;
+  --bg-ivory: #FAFDFD;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F3F8F9;
+  --bg-aqua-soft: #E8F6F5;
+  --bg-mint-soft: #E5F5F0;
+  --bg-blue-soft: #EAF4FA;
+
+  --primary: #318F89;
+  --primary-hover: #267570;
+  --primary-deep: #1D5E5A;
+  --secondary-aqua: #B9E2DF;
+  --accent-navy: #20364D;
+  --accent-lavender: #9AA9E6;
+
+  --text-main: #20364D;
+  --text-body: #334B61;
+  --text-secondary: #5E7387;
+  --text-muted: #7C90A3;
+
+  --border-main: #E1ECEB;
+  --border-subtle: #ECF3F4;
+  --border-aqua: #C7E6E3;
+
+  --shadow-xs: 0 2px 6px rgba(32, 54, 77, 0.035);
+  --shadow-sm: 0 6px 20px -6px rgba(32, 54, 77, 0.065), 0 1px 3px rgba(32, 54, 77, 0.03);
+  --shadow-md: 0 16px 40px -12px rgba(32, 54, 77, 0.11), 0 3px 10px -2px rgba(32, 54, 77, 0.04);
+  --shadow-teal: 0 12px 28px -8px rgba(49, 143, 137, 0.36);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Refined Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: #F1F6F7;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #C5D8D8;
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #95B8B6;
+}
+
+/* ==========================================================================
+   Surfaces, Editorial Cards & Glassmorphism
+   ========================================================================== */
+.sci-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-main);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease, background-color 0.24s ease;
+}
+
+.sci-card-interactive:hover {
+  border-color: var(--secondary-aqua);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.sci-glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 50px -18px rgba(32, 54, 77, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+}
+
+.sci-mint-panel {
+  background: linear-gradient(145deg, #E8F7F2 0%, #DFF3EE 52%, #D4EEE8 100%);
+  border: 1px solid #C2E5DD;
+  box-shadow: 0 16px 40px -16px rgba(49, 143, 137, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  border-radius: 26px;
+}
+
+.sci-surface-soft {
+  background-color: var(--bg-blue-soft);
+  border: 1px solid #D1E6F2;
+  border-radius: 14px;
+}
+
+.sci-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFC 100%);
+  border-top-left-radius: 17px;
+  border-top-right-radius: 17px;
+}
+
+/* Editorial Prose Block (used on Detail Monograph) */
+.sci-prose-section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-main);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sci-editorial-block {
+  padding-left: 1.05rem;
+  border-left: 2.5px solid #CFE3ED;
+}
+
+.sci-editorial-block-teal {
+  padding-left: 1.05rem;
+  border-left: 2.5px solid var(--primary);
+}
+
+/* Page Sub-Hero Ambient Gradient (Internal Pages) */
+.page-ambient-header {
+  background:
+    radial-gradient(circle at 86% 24%, rgba(185, 226, 223, 0.38) 0%, rgba(232, 244, 250, 0.25) 38%, transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5FAFA 100%);
+}
+
+/* ==========================================================================
+   Translucent Biotech Navbar & Thin Teal Active Underline
+   ========================================================================== */
+.site-header-glass {
+  background: rgba(248, 250, 252, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(209, 229, 227, 0.65);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header-glass.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px -12px rgba(32, 54, 77, 0.1);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.25rem;
+  margin: 0 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.18s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-navy);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(0.55);
+}
+
+.nav-link.active {
+  color: var(--accent-navy);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Quick Jump Pill Bar */
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-main);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.jump-pill:hover {
+  color: var(--primary-deep);
+  border-color: var(--secondary-aqua);
+  background-color: var(--bg-aqua-soft);
+  transform: translateY(-1px);
+}
+
+.jump-pill:active {
+  transform: scale(0.97);
+}
+
+.jump-pill.is-active {
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 4px 12px -4px rgba(49, 143, 137, 0.42);
+}
+
+/* ==========================================================================
+   Modern Rounded Pill Buttons
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #318F89 0%, #277B76 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px -6px rgba(49, 143, 137, 0.35);
+  transition: all 0.22s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #287D77 0%, #1F6863 100%);
+  box-shadow: var(--shadow-teal);
+  transform: translateY(-1.5px);
+}
+
+.btn-primary:active {
+  transform: translateY(0px) scale(0.975);
+  box-shadow: 0 4px 12px -4px rgba(49, 143, 137, 0.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--accent-navy);
+  font-weight: 600;
+  border: 1.5px solid #C4DFDD;
+  border-radius: 9999px;
+  transition: all 0.22s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary-deep);
+  background-color: var(--bg-aqua-soft);
+  transform: translateY(-1.5px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0px) scale(0.975);
+}
+
+/* ==========================================================================
+   Full-Bleed 3D Biotech Hero Background
+   ========================================================================== */
+.hero-biotech-wrapper {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 72% at 74% 42%, rgba(185, 226, 223, 0.42) 0%, rgba(232, 244, 250, 0.35) 45%, rgba(248, 250, 252, 0) 76%),
+    radial-gradient(ellipse 46% 54% at 15% 20%, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0) 70%),
+    linear-gradient(135deg, #F8FAFC 0%, #F1F9F8 52%, #EAF5F7 100%);
+}
+
+.hero-3d-fullbleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft ivory readability veil on left side so hero typography stays crisp */
+.hero-readability-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.92) 0%,
+    rgba(248, 250, 252, 0.74) 34%,
+    rgba(248, 250, 252, 0.18) 58%,
+    rgba(248, 250, 252, 0) 78%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-readability-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 250, 252, 0.88) 0%,
+      rgba(248, 250, 252, 0.72) 55%,
+      rgba(248, 250, 252, 0.25) 100%
+    );
+  }
+}
+
+/* Interactive 3D Molecular Structure Stage (Database Detail) */
+.mol3d-stage {
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F6FBFA 62%, #EBF5F3 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 18px -8px rgba(32, 54, 77, 0.08);
+}
+
+.mol3d-stage canvas:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   Scannable Scientific Bullet List
+   ========================================================================== */
+.sci-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sci-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.885rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.sci-bullet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  margin-top: 0.56rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Database Category Filter Pills
+   ========================================================================== */
+.category-btn {
+  background-color: #FFFFFF;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-main);
+  border-radius: 9999px;
+  transition: all 0.18s ease;
+}
+
+.category-btn:hover {
+  color: var(--primary-deep);
+  border-color: var(--secondary-aqua);
+  background-color: var(--bg-aqua-soft);
+  transform: translateY(-1px);
+}
+
+.category-btn:active {
+  transform: scale(0.965);
+}
+
+.category-btn.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 4px 12px -3px rgba(49, 143, 137, 0.36);
+}
+
+.category-btn.active:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Subtle Ambient Motion & Transitions
+   ========================================================================== */
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-soft-float {
+  animation: softFloat 5.6s ease-in-out infinite;
+}
+
+.animate-soft-float-delayed {
+  animation: softFloat 6.6s ease-in-out 1.4s infinite;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > *:not(summary) {
+  animation: fadeSlideDown 0.22s ease-out;
+}
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   UX Refinement: Seamless Page Transitions, Micro-Interactions & Disclosures
+   (Preserves GenePharm Identity & Color System 100%)
+   ========================================================================== */
+
+/* 1. Seamless Page Enter / Exit Transitions (Zero Flicker, bfcache-Safe) */
+body main {
+  animation: gpPageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gpPageEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.gp-page-leaving main,
+body.gp-page-leaving section.page-ambient-header {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.14s ease-out, transform 0.14s ease-out;
+}
+
+.gp-route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #318F89 0%, #5FC4BC 60%, #20364D 100%);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+}
+
+.gp-route-bar.active {
+  opacity: 1;
+  width: 78%;
+}
+
+/* 2. Universal Tactile Press Feedback & Icon Micro-Motion */
+button:not(:disabled),
+a.btn-primary,
+a.btn-secondary,
+label[for="import-json-input"],
+label:has(input[type="file"]) {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              color 0.18s ease,
+              box-shadow 0.2s ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+.gp-icon-shift svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gp-icon-shift:hover svg {
+  transform: translateX(3px);
+}
+
+.gp-icon-spin-hover:hover svg {
+  transform: rotate(-35deg);
+}
+
+.gp-icon-spin-hover svg {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle interactive elevation for data cards, ADME cards & option pills */
+.gp-card-lift {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.gp-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -12px rgba(32, 54, 77, 0.12);
+  border-color: var(--secondary-aqua);
+}
+
+/* 3. Search Bar Interactive Focus Polish */
+.gp-search-wrap {
+  position: relative;
+}
+
+.gp-search-wrap .gp-search-icon {
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.gp-search-wrap:focus-within .gp-search-icon {
+  color: var(--primary);
+  transform: scale(1.06);
+}
+
+.gp-search-wrap input:focus {
+  box-shadow: 0 0 0 3px rgba(49, 143, 137, 0.13), 0 6px 18px -10px rgba(32, 54, 77, 0.14);
+}
+
+/* 4. Smooth Animated Mobile Navigation Drawer */
+.gp-mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.gp-mobile-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gp-mobile-drawer > .gp-mobile-drawer-inner {
+  overflow: hidden;
+}
+
+/* 5. Smooth Collapsible Accordions (Monograph Sections & Clinical Cases) */
+.gp-accordion-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.gp-accordion-body.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.gp-accordion-body > .gp-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.gp-chevron {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gp-chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+.gp-section-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.gp-section-toggle-btn:hover {
+  color: var(--primary-deep);
+  background-color: var(--bg-aqua-soft);
+  border-color: var(--secondary-aqua);
+}
+
+/* 6. Progressive Disclosure (Read More / Show Less) for Long Scientific Prose */
+.gp-readmore-wrap {
+  position: relative;
+}
+
+.gp-readmore-clip {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gp-readmore-clip.is-clamped::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.3rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--gp-fade-bg, #FFFFFF) 92%);
+  transition: opacity 0.2s ease;
+}
+
+.gp-readmore-clip.is-expanded::after {
+  opacity: 0;
+}
+
+.gp-readmore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--primary-deep);
+  background-color: var(--bg-aqua-soft);
+  border: 1px solid var(--border-aqua);
+  cursor: pointer;
+}
+
+.gp-readmore-btn:hover {
+  background-color: #D7F0ED;
+  border-color: var(--primary);
+}
+
+/* 7. Content Swap Transition (Monograph, Simulator, Quiz Switching) */
+.gp-swap-fade {
+  animation: gpSwapFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gpSwapFade {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. Modal Smooth Entrance */
+.gp-modal-backdrop {
+  animation: gpFadeIn 0.18s ease-out both;
+}
+
+.gp-modal-panel {
+  animation: gpModalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gpModalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 9. Subtle Scroll Reveal (One-Shot Lightweight) */
+.gp-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 10. Floating Back-to-Top Control */
+.gp-back-top {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-aqua);
+  color: var(--accent-navy);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px -8px rgba(32, 54, 77, 0.18);
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.gp-back-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.gp-back-top:hover {
+  color: var(--primary-deep);
+  background-color: var(--bg-aqua-soft);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+/* 11. Accessible Focus-Visible Ring */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   GENO — Official GenePharm Floating Mascot & Interactive Lab Guide
+   Matches Reference Mascot & GenePharm Cyan/Teal/Mint Palette
+   ========================================================================== */
+.geno-dock {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.geno-dock > * {
+  pointer-events: auto;
+}
+
+/* Greeting Speech Bubble (Glassmorphism, floats above Geno without taking layout height) */
+.geno-speech-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: 248px;
+  padding: 0.72rem 2rem 0.72rem 0.95rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(185, 226, 223, 0.95);
+  box-shadow: 0 14px 34px -12px rgba(32, 54, 77, 0.16), 0 0 18px -4px rgba(56, 210, 200, 0.28);
+  color: var(--accent-navy);
+  font-size: 12px;
+  line-height: 1.48;
+  cursor: pointer;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.geno-speech-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.geno-speech-bubble::after {
+  content: '';
+  position: absolute;
+  right: 26px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border-right: 1px solid rgba(185, 226, 223, 0.95);
+  border-bottom: 1px solid rgba(185, 226, 223, 0.95);
+  transform: rotate(45deg);
+}
+
+.geno-bubble-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: rgba(232, 246, 245, 0.75);
+  border: 1px solid rgba(185, 226, 223, 0.7);
+  cursor: pointer;
+}
+
+.geno-bubble-close:hover {
+  background: #318F89;
+  color: #FFFFFF;
+}
+
+/* Mascot Trigger Stage */
+.geno-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geno-minimize-btn {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #C7E6E3;
+  color: #5E7387;
+  box-shadow: 0 4px 10px -2px rgba(32, 54, 77, 0.16);
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.16s ease, color 0.16s ease;
+  cursor: pointer;
+}
+
+.geno-avatar-wrap:hover .geno-minimize-btn,
+.geno-minimize-btn:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.geno-minimize-btn:hover {
+  background: #20364D;
+  color: #FFFFFF;
+  border-color: #20364D;
+}
+
+@media (hover: none) {
+  .geno-minimize-btn {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+.geno-mascot-btn {
+  position: relative;
+  width: 90px;
+  height: 108px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+/* Homepage Welcoming Mode: Larger, Prominence Hero-Companion Presence */
+.geno-dock.geno-home {
+  right: 1.5rem;
+  bottom: 1.4rem;
+}
+
+.geno-dock.geno-home .geno-mascot-btn {
+  width: 146px;
+  height: 176px;
+}
+
+.geno-dock.geno-home .geno-glow-ring {
+  width: 98px;
+  height: 18px;
+  background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.5) 0%, rgba(49, 143, 137, 0.18) 55%, transparent 78%);
+}
+
+.geno-dock.geno-home .geno-speech-bubble {
+  max-width: 268px;
+  padding: 0.82rem 2.15rem 0.82rem 1.05rem;
+  font-size: 12.5px;
+}
+
+.geno-dock.geno-home .geno-speech-bubble::after {
+  right: 46px;
+}
+
+/* Soft Cyan Ambient Halo + Floating Ground Shadow */
+.geno-glow-ring {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 62px;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.44) 0%, rgba(49, 143, 137, 0.14) 55%, transparent 78%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: genoShadowPulse 3.8s ease-in-out infinite;
+}
+
+/* Outer Floating Wrapper (Idle Float + Hover + Click + Greeting) */
+.geno-float-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 88%;
+  animation: genoIdleFloat 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(32, 54, 77, 0.16)) drop-shadow(0 0 14px rgba(56, 214, 204, 0.34));
+  transition: filter 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.geno-mascot-btn:hover .geno-float-layer {
+  filter: drop-shadow(0 14px 24px rgba(32, 54, 77, 0.2)) drop-shadow(0 0 22px rgba(45, 212, 191, 0.52));
+}
+
+/* Inner Breathing + Gentle Waving Layer */
+.geno-body-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+  animation: genoBreatheWave 6.4s ease-in-out infinite;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.geno-mascot-btn:hover .geno-body-layer {
+  transform: translateY(-4px) scale(1.055) rotate(-2.5deg);
+}
+
+.geno-mascot-btn.is-clicked .geno-body-layer {
+  animation: genoClickBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.geno-mascot-btn.is-greeting .geno-body-layer {
+  animation: genoGreetWave 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.geno-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Natural Synchronized Eye Blink Overlays (aligned precisely inside HD Geno's lenses) */
+.geno-eyelid {
+  position: absolute;
+  top: 34.4%;
+  width: 14.5%;
+  height: 12.0%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(180deg, #6CE3DC 0%, #44C3C4 80%, #249A9A 100%);
+  border-bottom: 1.5px solid #15404E;
+  transform-origin: 50% 10%;
+  transform: scaleY(0);
+  opacity: 0;
+  animation: genoEyeBlink 4.6s ease-in-out infinite;
+}
+
+.geno-eyelid-left {
+  left: 31.8%;
+}
+
+.geno-eyelid-right {
+  left: 54.4%;
+}
+
+/* Subtle Sparkle Accent Near Geno's Waving Hand */
+.geno-wave-sparkle {
+  position: absolute;
+  top: 30%;
+  right: 1%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(103, 232, 249, 0.8) 45%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+  animation: genoSparkle 6.4s ease-in-out infinite;
+}
+
+/* Minimized Compact Geno Launcher Pill */
+.geno-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.72rem 0.32rem 0.36rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid #B9E2DF;
+  box-shadow: 0 10px 24px -8px rgba(32, 54, 77, 0.2), 0 0 14px -4px rgba(56, 210, 200, 0.38);
+  color: #20364D;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.geno-mini-btn:hover {
+  background: #E8F6F5;
+  border-color: #318F89;
+  transform: translateY(-2px);
+}
+
+.geno-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #E8F6F5 0%, #D4F1ED 100%);
+  border: 1px solid #B9E2DF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.geno-mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Glassmorphism Interactive AI Assistant Panel (Anchored cleanly beside Geno — never clips top!) */
+.geno-panel {
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 0;
+  width: min(400px, calc(100vw - 190px));
+  max-height: min(540px, calc(100vh - 106px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(185, 226, 223, 0.95);
+  box-shadow: 0 24px 54px -16px rgba(32, 54, 77, 0.22), 0 0 28px -8px rgba(49, 143, 137, 0.26);
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateX(10px) scale(0.95);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.24s ease;
+}
+
+.geno-panel.is-expanded {
+  width: min(540px, calc(100vw - 190px));
+  max-height: min(620px, calc(100vh - 96px));
+}
+
+.geno-panel.is-open {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.geno-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(135deg, rgba(232, 246, 245, 0.92) 0%, rgba(234, 244, 250, 0.9) 100%);
+  border-bottom: 1px solid rgba(199, 230, 227, 0.85);
+}
+
+.geno-header-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #C7E6E3;
+  box-shadow: 0 4px 12px -4px rgba(49, 143, 137, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.geno-header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.geno-panel-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-height: 165px;
+}
+
+.geno-msg {
+  max-width: 94%;
+  padding: 0.72rem 0.92rem;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.58;
+  animation: genoMsgIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.geno-msg-bot {
+  align-self: flex-start;
+  background: #F4FBF9;
+  border: 1px solid #CFEAE6;
+  color: #20364D;
+  border-bottom-left-radius: 5px;
+}
+
+.geno-msg-user {
+  align-self: flex-end;
+  white-space: pre-wrap;
+  background: linear-gradient(135deg, #318F89 0%, #267570 100%);
+  color: #FFFFFF;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 6px 14px -6px rgba(49, 143, 137, 0.45);
+}
+
+/* Crisp Markdown Styling Inside Geno AI Replies */
+.geno-md h3, .geno-md h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  color: #20364D;
+  font-size: 13px;
+  margin: 0.55rem 0 0.28rem;
+}
+
+.geno-md h3:first-child, .geno-md h4:first-child {
+  margin-top: 0;
+}
+
+.geno-md p {
+  margin: 0.32rem 0;
+}
+
+.geno-md p:first-child {
+  margin-top: 0;
+}
+
+.geno-md p:last-child {
+  margin-bottom: 0;
+}
+
+.geno-md ul, .geno-md ol {
+  margin: 0.35rem 0 0.4rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.geno-md ul {
+  list-style-type: disc;
+}
+
+.geno-md ol {
+  list-style-type: decimal;
+}
+
+.geno-md code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 0.08rem 0.34rem;
+  border-radius: 6px;
+  background: #E8F6F5;
+  color: #1D5E5A;
+  border: 1px solid #C7E6E3;
+}
+
+.geno-md blockquote {
+  margin: 0.45rem 0;
+  padding: 0.42rem 0.65rem;
+  border-left: 3px solid #318F89;
+  background: rgba(232, 246, 245, 0.6);
+  border-radius: 0 8px 8px 0;
+  color: #33485E;
+  font-size: 11.5px;
+}
+
+.geno-md-table-wrap {
+  overflow-x: auto;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid #D4E6E4;
+}
+
+.geno-md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.2px;
+  background: #FFFFFF;
+}
+
+.geno-md th {
+  background: #EAF4FA;
+  color: #20364D;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.38rem 0.5rem;
+  border-bottom: 1px solid #CFE4F2;
+}
+
+.geno-md td {
+  padding: 0.36rem 0.5rem;
+  border-bottom: 1px solid #EDF2F7;
+  color: #33485E;
+  vertical-align: top;
+}
+
+.geno-stream-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: #318F89;
+  animation: genoCursorBlink 0.75s ease-in-out infinite;
+}
+
+@keyframes genoCursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.geno-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.48rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid rgba(199, 230, 227, 0.7);
+}
+
+.geno-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #5E7387;
+  background: #FFFFFF;
+  border: 1px solid #D9EAE8;
+  cursor: pointer;
+}
+
+.geno-action-btn:hover {
+  color: #1D5E5A;
+  border-color: #318F89;
+  background: #E8F6F5;
+}
+
+.geno-citations-box {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #D9EAE8;
+  font-size: 10.5px;
+}
+
+.geno-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #318F89;
+  display: inline-block;
+  animation: genoTypingDot 1.05s ease-in-out infinite;
+}
+
+.geno-typing-dot:nth-child(2) { animation-delay: 0.16s; }
+.geno-typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+.geno-qa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #CFE6E4;
+  color: #20364D;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.geno-qa-chip:hover {
+  background: #E8F6F5;
+  border-color: #318F89;
+  color: #1D5E5A;
+  transform: translateY(-1px);
+}
+
+/* Geno Character Keyframes */
+@keyframes genoIdleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes genoShadowPulse {
+  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.82; }
+  50% { transform: translateX(-50%) scaleX(0.84); opacity: 0.48; }
+}
+
+@keyframes genoBreatheWave {
+  0%, 100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
+  25% { transform: scaleX(0.992) scaleY(1.022) rotate(0.7deg); }
+  50% { transform: scaleX(1) scaleY(1) rotate(0deg); }
+  74% { transform: scaleX(0.992) scaleY(1.02) rotate(-3.2deg); }
+  80% { transform: scaleX(1.005) scaleY(1.01) rotate(2.4deg); }
+  86% { transform: scaleX(0.995) scaleY(1.015) rotate(-1.8deg); }
+  92% { transform: scaleX(1) scaleY(1) rotate(0deg); }
+}
+
+@keyframes genoEyeBlink {
+  0%, 91%, 100% { transform: scaleY(0); opacity: 0; }
+  93.5%, 95.5% { transform: scaleY(1); opacity: 0.94; }
+  97.5% { transform: scaleY(0); opacity: 0; }
+}
+
+@keyframes genoSparkle {
+  0%, 70%, 96%, 100% { opacity: 0; transform: scale(0.5); }
+  78%, 86% { opacity: 0.95; transform: scale(1.25); }
+}
+
+@keyframes genoClickBounce {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.09, 0.9); }
+  62% { transform: scale(0.95, 1.07) translateY(-5px) rotate(-3deg); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes genoGreetWave {
+  0% { opacity: 0; transform: translateY(18px) scale(0.78) rotate(-8deg); }
+  45% { opacity: 1; transform: translateY(-6px) scale(1.06) rotate(4deg); }
+  70% { transform: translateY(0px) scale(0.98) rotate(-4deg); }
+  85% { transform: translateY(-2px) scale(1.02) rotate(2deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes genoMsgIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes genoTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+@media (max-width: 1024px) {
+  .geno-dock.geno-home .geno-mascot-btn {
+    width: 120px;
+    height: 144px;
+  }
+}
+
+@media (max-width: 640px) {
+  .geno-dock {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+  .geno-panel,
+  .geno-panel.is-expanded {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    max-height: calc(100vh - 96px);
+    z-index: 55;
+    transform-origin: bottom center;
+    transform: translateY(12px) scale(0.96);
+  }
+  .geno-panel.is-open {
+    transform: translateY(0) scale(1);
+  }
+  .geno-mascot-btn {
+    width: 73px;
+    height: 88px;
+  }
+  .geno-dock.geno-home .geno-mascot-btn {
+    width: 103px;
+    height: 124px;
+  }
+  .geno-dock.geno-home .geno-glow-ring {
+    width: 72px;
+    height: 14px;
+  }
+  .geno-speech-bubble {
+    max-width: 215px;
+    font-size: 11.5px;
+  }
+}
+
+/* 12. Strict Reduced-Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-float,
+  .animate-soft-float-delayed,
+  .fade-in-up,
+  body main,
+  .gp-swap-fade,
+  .gp-modal-backdrop,
+  .gp-modal-panel,
+  .geno-float-layer,
+  .geno-body-layer,
+  .geno-glow-ring,
+  .geno-eyelid,
+  .geno-wave-sparkle,
+  .geno-typing-dot {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .gp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================================
+   Formal A4 Print Engine (Clinical Dossier) — Preserved 100%
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm 14mm 14mm;
+}
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #20364D !important;
+    font-size: 9.5pt !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .no-print,
+  header,
+  footer,
+  #database-toolbar,
+  #left-panel,
+  #monograph-quick-nav,
+  #custom-disease-modal,
+  #toast-container,
+  .gp-readmore-btn,
+  .gp-section-toggle-btn,
+  .gp-back-top,
+  .gp-route-bar,
+  .geno-dock {
+    display: none !important;
+  }
+  .gp-accordion-body.is-collapsed {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+  }
+  .gp-readmore-clip {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .gp-readmore-clip::after {
+    display: none !important;
+  }
+  .gp-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-only { display: block !important; }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+  #right-panel {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .sci-card,
+  .sci-prose-section {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 0.85rem !important;
+  }
+  .sci-section-header {
+    background: #F8FAFC !important;
+    border-bottom: 1px solid #CBD5E1 !important;
+    padding: 0.5rem 0.9rem !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  th, td {
+    border: 1px solid #E2E8F0 !important;
+    padding: 5px 7px !important;
+    font-size: 8.5pt !important;
+  }
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  canvas {
+    max-width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .page-break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
